@@ -1,0 +1,25 @@
+[hidden]{display:none!important}
+:root{--muted:#576981}
+body{font-family:"DM Sans","Segoe UI",Arial,sans-serif}
+.brand-side{position:relative;overflow:hidden;background:radial-gradient(ellipse at 5% 100%,#214fa5,transparent 64%),#101e36;justify-content:space-between;gap:36px}
+.brand-side:after{content:"";position:absolute;width:clamp(240px,35vw,540px);aspect-ratio:1;right:-55%;top:7%;border-radius:50%;border:1px solid #ffffff27;box-shadow:0 0 0 38px #ffffff07,0 0 0 76px #ffffff06,0 0 0 114px #ffffff04;pointer-events:none}
+.logo,.side-brand .logo{display:inline-flex;align-items:center;justify-content:center;letter-spacing:-2px}
+.brand-side footer{margin:0;padding:0;background:none;text-align:left;border:0;color:#ccdbef}
+.cover-copy{position:relative;z-index:1}
+.cover-copy small,.identity small,.points small{font-weight:700;letter-spacing:.14em;font-size:10px}
+.cover-copy small{color:#b4c8e9}.brand-side h1{font-size:clamp(48px,7vw,104px)}
+.brand-side p{font-size:17px;line-height:1.5}
+.route{display:flex;align-items:center;color:#c2d6ff;gap:10px;margin-top:42px;font-size:12px;width:min(250px,100%)}.route i{height:1px;background:#779beb;flex:1}
+.account-list{margin-top:24px;border-top:1px solid var(--line);padding-top:8px}
+.account-list h3{font-size:14px}.account-list small{display:block;margin-top:10px;color:#596d86}
+#accounts,.station-actions{display:flex;flex-wrap:wrap;gap:8px}.use-account{font-size:12px;padding:9px 12px}
+.account-list button:hover{background:#cbdbff}
+.identity{padding:clamp(20px,3vw,36px);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:linear-gradient(112deg,#15376f,#2459bd);color:white;border-radius:16px}
+.identity small{color:#bcd2fd}.identity h2{font-size:clamp(24px,3vw,38px);letter-spacing:-.04em;margin:8px 0}.identity span{color:#dfebff}.identity strong{padding:8px 14px;border:1px solid #ffffff55;border-radius:40px;font-size:13px}
+.points{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}.points article{border:1px solid var(--line);border-radius:12px;padding:22px;background:white}.points small{color:#526ca4}.points h2{font-size:21px;margin:9px 0}.points output{font-variant-numeric:tabular-nums;color:#596a80}.points .registered{border-left:4px solid var(--blue)}.registered output{color:#204da7;font-weight:700}
+#station label,#station select{display:block}#station select{width:min(100%,360px);margin:7px 0 14px}.station-actions{margin-bottom:12px}.reset{border:1px solid #9ab0d8;color:#284b84;background:white;border-radius:8px;padding:9px 14px;font-weight:700}#station small{color:#5e7087}#station .panel-title{gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.side-brand b{font-size:20px;letter-spacing:-.06em}.nav{font-size:13px}.content{max-width:1280px}.panel h3{font-size:17px}.panel-title p,.panel>p,td,.heading p{font-size:13px}th{font-size:10px;color:#626f84}.panel{padding:22px}.class-card p,.class-card small,.stats article span{font-size:12px}
+button:focus-visible{outline:3px solid #80a8ff;outline-offset:2px}button:disabled{opacity:.6;cursor:default}
+@media(max-width:720px){.points{gap:8px}.points article,.panel{padding:15px}.points h2{font-size:17px}.mobile-logo{display:inline-flex}.login-box:before{content:"ClassTag";display:block;color:#2456b1;font-weight:800;font-size:30px;letter-spacing:-2px;margin-bottom:32px}.mobile-logo{display:none}.login-side{background:linear-gradient(155deg,#eef4ff,white 45%)}}
+.traffic{display:flex;flex-wrap:wrap;gap:22px;background:#e8f0ff;color:#294e8c;border:1px solid #d5e3ff;border-radius:12px;padding:15px 20px;margin-bottom:16px}.traffic strong{font-size:22px;margin-right:5px}
+#noteForm{display:grid;gap:10px;margin-top:16px;max-width:540px}#noteForm label{display:grid;gap:5px}textarea{font:inherit;padding:10px;border:1px solid #dfe5ed;border-radius:8px;resize:vertical}#noteForm button{justify-self:start}#notesList{font-size:13px;margin-top:14px;color:#536176}.note{border-top:1px solid var(--line);padding:12px 0}.note p{overflow-wrap:anywhere}

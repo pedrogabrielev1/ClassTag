@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ClassTag | Portal escolar</title><link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/portal.css"></head><body>
+<section id="login" class="login">
+  <div class="brand-side"><div class="logo">C<span>T</span></div><div class="cover-copy"><small>ESCOLA ESTADUAL PROF. ANTÔNIO DANTAS</small><h1>Class<i>Tag.</i></h1><p>O percurso escolar, da chegada à sala de aula.</p><div class="route" aria-hidden="true"><span>Escola</span><i></i><span>Sala de aula</span></div></div><footer>APODI · RIO GRANDE DO NORTE</footer></div>
+  <div class="login-side"><div class="login-box"><div class="logo mobile-logo">C<span>T</span></div><small class="eyebrow">BEM-VINDO DE VOLTA</small><h2>Acesse sua conta</h2><p class="muted">Entre com seu e-mail e senha.</p>
+    <form id="loginForm"><label for="email">E-mail</label><input id="email" type="email" placeholder="seuemail@escola.com" required><label for="password">Senha</label><input id="password" type="password" placeholder="Sua senha" required><p id="loginError" class="error"></p><button class="primary full">Entrar no sistema →</button></form>
+    <section class="account-list"><h3>Contas predefinidas</h3><div id="accounts"></div><small>Escolha um perfil para preencher o login.</small></section>
+</div></div>
+</section>
+<div id="app" class="app hidden">
+<aside id="sidebar"><div class="side-brand"><div class="logo">C<span>T</span></div><div><b>ClassTag</b><small>PORTAL ESCOLAR</small></div></div><small class="nav-caption">MENU PRINCIPAL</small>
+<nav><button class="nav" data-page="journey">◉　Presença escolar</button><button class="nav active" data-page="dashboard">⌂　Visão geral</button><button class="nav" data-page="attendance">◷　Frequência</button><button class="nav" data-page="students">♙　Alunos</button><button class="nav" data-page="classes">▦　Turmas</button><button class="nav" data-page="reports">▤　Relatórios</button></nav>
+<div class="side-bottom"><div class="demo-status">Escola Prof. Antônio Dantas<small>Apodi · RN</small></div><button id="logout">↪　Sair da conta</button></div></aside>
+<main><header><button id="menu" class="menu">☰</button><div class="crumb">Escola　/　<b id="crumb">Visão geral</b></div><div class="user"><span id="date"></span><div class="avatar" id="avatar">AD</div><div><b id="userName">Administrador</b><small id="role">Administrador</small></div></div></header>
+<div class="content"><p id="cloudStatus" role="status" class="tag">Aguardando a estação Wi-Fi…</p>
+<section id="journey" class="page hidden">
+<div class="heading"><div><small class="eyebrow" id="area"></small><h1 id="journeyTitle"></h1><p id="journeyIntro"></p></div></div>
+<section class="identity"><div><small>ESTUDANTE</small><h2 id="person"></h2><span id="enrollment"></span></div><strong id="presenceState" role="status"></strong></section>
+<div class="points">
+<article><small>PORTARIA</small><h2>Entrada na escola</h2><output id="schoolTime"></output></article>
+<article><small>FREQUÊNCIA</small><h2>Chegada à sala</h2><output id="roomTime"></output></article>
+</div>
+<section id="station" class="panel"><div class="panel-title"><div><h3>Estação de presença</h3><p>Registros da portaria e da sala compartilhados pela internet</p></div></div>
+<label for="target">Aluno vinculado aos botões</label><select id="target"></select>
+<div class="station-actions"><button class="primary" id="schoolButton">Registrar escola</button><button class="primary" id="roomButton">Registrar sala</button><button class="reset" id="resetButton">↺ Reiniciar percurso</button></div>
+<small>Reiniciar limpa as duas marcações de hoje do estudante selecionado.</small></section>
+<section class="panel"><h3 id="historyTitle">Histórico de presença</h3><div class="table-wrap"><table><thead><tr><th>DATA</th><th>ALUNO</th><th>ESCOLA</th><th>SALA</th></tr></thead><tbody id="passages"></tbody></table></div></section>
+<section class="panel" id="notesPanel"><h3>Justificativas de ausência</h3>
+<form id="noteForm"><label>Data da ausência<input type="date" id="noteDate" required></label><label>Motivo<textarea id="noteText" maxlength="600" rows="2" required></textarea></label><button class="primary">Enviar justificativa</button></form>
+<div id="notesList"></div></section>
+<section class="panel" id="personalCalls"><h3>Chamadas do professor</h3><div class="table-wrap"><table><thead><tr><th>DATA</th><th>PERÍODO</th><th>SITUAÇÃO</th></tr></thead><tbody id="personalRows"></tbody></table></div></section>
+</section>
+<section id="dashboard" class="page">
+<div class="heading"><div><small class="eyebrow">RESUMO DA ESCOLA</small><h1>Visão geral</h1><p>Acompanhe os principais indicadores de frequência.</p></div><button class="primary" data-go="attendance">+ Registrar frequência</button></div>
+<div class="traffic"><div><strong id="gateCount">0</strong> chegadas à escola hoje</div><div><strong id="roomCount">0</strong> entradas em sala hoje</div></div>
+<div class="stats"><article><span>Alunos cadastrados</span><b id="statStudents">0</b><small>Alunos no sistema</small></article><article><span>Turmas ativas</span><b id="statClasses">0</b><small>Turmas cadastradas</small></article><article><span>Presenças na chamada</span><b id="statPresent">0</b><small>Registros de presença</small></article><article><span>Frequência na chamada</span><b id="statRate">0%</b><small>Sobre os registros do dia</small></article></div>
+<div class="columns"><article class="panel"><h3>Frequência recente</h3><p>Presenças nos últimos sete dias</p><div id="chart" class="chart"></div></article><article class="panel"><h3>Resumo por turma</h3><p>Presenças registradas hoje</p><div id="classSummary"></div></article></div>
+<article class="panel"><div class="panel-title"><div><h3>Últimos registros</h3><p>Atividades de frequência recentes</p></div><button class="link" data-go="attendance">Ver frequência →</button></div><div class="table-wrap"><table><thead><tr><th>ALUNO</th><th>TURMA</th><th>DATA</th><th>HORÁRIO</th><th>STATUS</th></tr></thead><tbody id="recent"></tbody></table></div></article>
+</section>
+<section id="attendance" class="page hidden">
+<div class="heading"><div><small class="eyebrow">CONTROLE DE PRESENÇA</small><h1>Frequência</h1><p>Registre e consulte a presença dos alunos.</p></div><span class="tag">Chamada manual</span></div>
+<article class="panel"><div class="panel-title"><div><h3>Registrar chamada</h3><p>Selecione a turma e marque os alunos presentes.</p></div><span id="attDate" class="tag"></span></div>
+<div class="filters"><label>Turma<select id="attClass"></select></label><label>Buscar aluno<input id="attSearch" placeholder="Nome do aluno..."></label><label>Período<select id="period"><option>Matutino</option><option>Vespertino</option><option>Noturno</option></select></label></div>
+<div class="actions"><b id="attCount">0 alunos</b><span id="attMarked">0 presentes</span><div><button id="markAll" class="secondary">Marcar todos</button> <button id="saveAttendance" class="primary">Salvar chamada</button></div></div>
+<div class="table-wrap"><table><thead><tr><th>ALUNO</th><th>MATRÍCULA</th><th>ENTRADA EM SALA</th><th>FREQUÊNCIA</th></tr></thead><tbody id="attRows"></tbody></table></div>
+</article>
+<article class="panel"><h3>Histórico de chamadas</h3><p>Registros salvos no sistema</p><div class="table-wrap"><table><thead><tr><th>DATA</th><th>TURMA</th><th>PERÍODO</th><th>PRESENTES</th><th>AUSENTES</th></tr></thead><tbody id="history"></tbody></table></div></article>
+</section>
+<section id="students" class="page hidden">
+<div class="heading"><div><small class="eyebrow">CADASTRO ESCOLAR</small><h1>Alunos</h1><p>Gerencie os alunos e seus identificadores NFC.</p></div><button id="newStudent" class="primary">+ Novo aluno</button></div>
+<article class="panel"><div class="filters"><label>Pesquisar aluno<input id="studentSearch" placeholder="Nome ou matrícula..."></label><label>Filtrar turma<select id="studentFilter"></select></label></div><div class="table-wrap"><table><thead><tr><th>ALUNO</th><th>MATRÍCULA</th><th>TURMA</th><th>ID NFC</th><th>AÇÕES</th></tr></thead><tbody id="studentRows"></tbody></table></div></article>
+</section>
+<section id="classes" class="page hidden">
+<div class="heading"><div><small class="eyebrow">ORGANIZAÇÃO ESCOLAR</small><h1>Turmas</h1><p>Visualize e organize as turmas cadastradas.</p></div><button id="newClass" class="primary">+ Nova turma</button></div><div id="classCards" class="class-cards"></div>
+</section>
+<section id="reports" class="page hidden">
+<div class="heading"><div><small class="eyebrow">ACOMPANHAMENTO</small><h1>Relatórios</h1><p>Consulte os dados de frequência registrados.</p></div><button id="export" class="secondary">↓ Exportar CSV</button></div>
+<div class="stats"><article><span>Chamadas</span><b id="repSessions">0</b><small>Chamadas salvas</small></article><article><span>Presenças</span><b id="repPresent">0</b><small>Registros de presença</small></article><article><span>Ausências</span><b id="repAbsent">0</b><small>Registros de ausência</small></article><article><span>Taxa geral</span><b id="repRate">0%</b><small>Frequência acumulada</small></article></div>
+<article class="panel"><h3>Frequência por aluno</h3><p>Com base nas chamadas salvas</p><div class="table-wrap"><table><thead><tr><th>ALUNO</th><th>TURMA</th><th>PRESENÇAS</th><th>AUSÊNCIAS</th><th>FREQUÊNCIA</th></tr></thead><tbody id="reportRows"></tbody></table></div></article>
+</section>
+</div><footer>ClassTag　·　Escola Estadual Prof. Antônio Dantas</footer>
+</main></div>
+<div id="modal" class="modal-back hidden"><form id="entityForm" class="modal"><div class="modal-head"><div><small class="eyebrow">CADASTRO</small><h2 id="modalTitle">Novo cadastro</h2></div><button type="button" id="closeModal" class="close">×</button></div><div id="modalFields" class="modal-fields"></div><div class="modal-actions"><button type="button" id="cancelModal" class="secondary">Cancelar</button><button class="primary">Salvar cadastro</button></div></form></div>
+<div id="toast" role="status" class="toast"></div><script src="js/roles.js"></script><script src="js/app.js"></script><script src="js/mqtt.min.js"></script><script src="js/config.js"></script><script src="js/cloud.js"></script><script src="js/portal.js"></script>
+</body></html>
